@@ -1,0 +1,15 @@
+## 38.find out the nth highest salary
+SELECT SALARY
+    -> FROM (
+    ->   SELECT SALARY,
+    ->       DENSE_RANK() OVER (
+    ->         ORDER BY SALARY DESC
+    ->       )AS rnk
+    ->   FROM Employee
+    -> )AS temp
+    -> WHERE rnk = 3;
+      or
+SELECT DISTINCT SALARY
+    -> FROM Employee
+    -> ORDER BY SALARY DESC
+    -> LIMIT 1 OFFSET N-1;
